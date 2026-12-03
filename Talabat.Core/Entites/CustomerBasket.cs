@@ -9,10 +9,15 @@ namespace Talabat.Core.Entites
     public class CustomerBasket
     {
     
-
         public string Id { get; set; }   // string because frontend will send it from grid
 
         public List<BasketItem> Items { get; set; }
+
+        public string? PaymentIntentId { get; set; }
+
+        public string? ClientSecret { get; set; }
+
+        public int? DeliveryMethodId { get; set; }  //عشان نحسب تكلفة الشحن ضمن المبلغ. هي int? لأن العميل ممكن لسه مااختارش طريقة توصيل.
 
         public CustomerBasket(string id)
         {

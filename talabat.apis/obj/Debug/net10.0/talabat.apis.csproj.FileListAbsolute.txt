@@ -391,3 +391,4 @@ D:\.Net Moo\projects\talabat.apis\bin\Debug\net10.0\Talabat.Services.dll
 D:\.Net Moo\projects\talabat.apis\bin\Debug\net10.0\Talabat.Services.pdb
 D:\.Net Moo\projects\talabat.apis\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 D:\.Net Moo\projects\talabat.apis\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+D:\.Net Moo\projects\talabat.apis\bin\Debug\net10.0\Stripe.net.dll

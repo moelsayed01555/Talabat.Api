@@ -54,7 +54,7 @@ namespace talabat.apis.Controllers
             {
                 DisplayName = user.DisplayName,
                 Email = user.Email,
-                Token = token
+                Token = await _authService.CreateTokenAsync(user, _userManager)
             });
         }
 

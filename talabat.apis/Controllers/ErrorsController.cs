@@ -1,20 +1,19 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using talabat.apis.Errors;
 
 namespace talabat.apis.Controllers
 {
-    [Route("errors/{code}")]     // code for any endpoint that not found (404) or any other error code
+    [Route("errors/{code}")]
     [ApiController]
+    [ApiExplorerSettings(IgnoreApi = true)]   // hide it from Swagger (it is required with a catch-all route)
     public class ErrorsController : ControllerBase
     {
-
-        // If the client requests an endpoint that does not exist , a 404 error code to the client
-
-        [HttpGet]
-        public ActionResult Error(int code)
+        public IActionResult Error(int code)
         {
-            return NotFound(new ApiErrorResponse(code));  // return the error code to the client
+            return new ObjectResult(new ApiErrorResponse(code))
+            {
+                StatusCode = code
+            };
         }
     }
 }
