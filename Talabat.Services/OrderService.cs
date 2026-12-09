@@ -13,6 +13,7 @@ namespace Talabat.Services
     public class OrderService : IOrderService
     {
         private readonly IBasketRepository _basketRepo;
+        private readonly IPaymentService _paymentService;
         #region Before applying unit of work 
         //private readonly IGenericRepository<Product> _productRepo;
         //private readonly IGenericRepository<DeliveryMethod> _deliveryMethodsRepo;
@@ -22,6 +23,7 @@ namespace Talabat.Services
         private readonly IUnitOfWork _unitOfWork;
         public OrderService(
             IBasketRepository basketRepo ,
+            IPaymentService paymentService,
             IUnitOfWork unitOfWork
         #region Before applying unit of work 
             //IGenericRepository<Product> productRepo,
@@ -31,6 +33,7 @@ namespace Talabat.Services
             )
         {
             _basketRepo = basketRepo;
+            _paymentService = paymentService;
             _unitOfWork = unitOfWork;
             #region Before applying unit of work 
             //_productRepo = productRepo;
@@ -124,8 +127,22 @@ namespace Talabat.Services
             // step 4: create  DeliveryMethod
             var deliveryMethod  = await _unitOfWork.Repository<DeliveryMethod>().GetAsync(deliveryMethodId);
 
+
+
+            // Edit : Check if the user has an existing order with the same payment intent ID and delete it if it exists
+            var spec = new OrderWithPaymentIntentSpecifications(basket.PaymentIntentId);
+            var existingOrder = await _unitOfWork.Repository<Order>().GetSpecAsync(spec);
+
+            if (existingOrder != null)
+            {
+                _unitOfWork.Repository<Order>().DeleteAsync(existingOrder);
+            }
+            await _paymentService.CreateOrUpdatePaymentIntent(basketId);  // create or update payment intent in stripe and update the basket with the new payment intent id and client secret
+
+
+
             // step 5: create order
-            var order = new Order(buyerEmail, shippingAddress, deliveryMethod, orderItems, subtotal);
+            var order = new Order(buyerEmail, shippingAddress, deliveryMethod, orderItems, subtotal , basket.PaymentIntentId);
             await _unitOfWork.Repository<Order>().AddAsync(order);  // add order to DB
 
             // step 6: save to DB 

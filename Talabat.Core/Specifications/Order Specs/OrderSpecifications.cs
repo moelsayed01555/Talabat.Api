@@ -32,5 +32,6 @@ namespace Talabat.Core.Specifications.Order_Specs
             Includes.Add(o => o.Items);    // Include the order items
             Includes.Add(o => o.DeliveryMethod);    // Include the delivery method
         }
+
     }
 }

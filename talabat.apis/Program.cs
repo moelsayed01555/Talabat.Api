@@ -122,8 +122,19 @@ namespace Talabat.Apis
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:SecretKey"])),
                     ValidateLifetime = true,
-                    ClockSkew = TimeSpan.FromDays(double.Parse(builder.Configuration["JWT:DurationInDays"]))
+                    ClockSkew = TimeSpan.FromDays(double.Parse(builder.Configuration["FrontBaseUrl"]))
                 };
+            });
+
+            // ---------- CORS ----------
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("MyPolicy", policy =>
+                {
+                    policy.AllowAnyHeader()
+                          .AllowAnyMethod()
+                          .WithOrigins(builder.Configuration["AllowedOrigins"]);
+                });
             });
 
 
@@ -173,6 +184,7 @@ namespace Talabat.Apis
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();                               // serve files from wwwroot
+            app.UseCors("MyPolicy");
             app.MapControllers();
             app.UseAuthentication();
             app.UseAuthorization();
